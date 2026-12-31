@@ -1,5 +1,7 @@
 # Portfolio
 
+**English** | [Português](README.pt-BR.md)
+
 The personal website of Felipe Mori, Senior Software Engineer working with React, TypeScript and C#/.NET.
 
 > **Status:** planning. The website is not built yet; for now, this page is the index of my projects.
