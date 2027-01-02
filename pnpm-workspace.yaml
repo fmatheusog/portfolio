@@ -1,0 +1,4 @@
+# Remove these overrides once SVGO resolves patched selector dependencies itself.
+overrides:
+  'svgo@4.1.0>css-select': 7.0.0
+  'svgo@4.1.0>css-what': 8.1.0

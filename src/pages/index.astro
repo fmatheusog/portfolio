@@ -1,0 +1,14 @@
+---
+// Keep the base URL navigable on static hosting with ordinary language links.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { locales, localePath } from '../locales';
+---
+
+<SiteLayout title="Portfolio">
+  <h1>Portfolio</h1>
+  <ul>
+    {locales.map((locale) => (
+      <li><a href={localePath(locale)} lang={locale.language}>{locale.label}</a></li>
+    ))}
+  </ul>
+</SiteLayout>

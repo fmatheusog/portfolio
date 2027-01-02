@@ -4,7 +4,7 @@
 
 Personal portfolio of [Felipe Mori](https://github.com/fmatheusog), Senior Software Engineer.
 
-The portfolio site is in planning. Start with the Finance Copilot demo or browse the project repositories below.
+The portfolio has a local static preview with English and Brazilian Portuguese routes. Start with the Finance Copilot demo or browse the project repositories below.
 
 ## Projects
 
@@ -18,6 +18,22 @@ The portfolio site is in planning. Start with the Finance Copilot demo or browse
 ## Site plan
 
 A bilingual site will cover my professional background and one case study per project, with the problem, trade-offs, measured results and what I would do differently. See the [requirements and milestones](docs/requirements.md), [architecture](docs/architecture.md) and [decision records](docs/adr/README.md).
+
+## Run locally
+
+Use Node.js 26.15.1 (see `.nvmrc`) and pnpm 12.31.0. From the root of a clean clone, install the locked dependencies, build and start the production preview with one command.
+
+```sh
+pnpm start
+```
+
+Open [the locale chooser](http://localhost:4321/portfolio/), [English](http://localhost:4321/portfolio/en/) or [Português (Brasil)](http://localhost:4321/portfolio/pt-br/).
+
+- `pnpm dev` starts the development server after installation.
+- `pnpm build` writes the static site to `dist/`. `pnpm preview` serves an existing build under `/portfolio/`.
+- `pnpm check` runs lint, Astro type checks, the build and assertions on the emitted routes. CI also runs `pnpm audit` and scans Git history for secrets.
+
+The preview currently contains the locale chooser and minimal localized pages. The full home pages, case studies and GitHub Pages publication are upcoming milestones.
 
 ## Contact
 

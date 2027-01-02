@@ -1,4 +1,4 @@
-# Checks the proposed documentation before the site toolchain is in place.
+# Check new changes for whitespace errors.
 name: Documentation
 
 on:

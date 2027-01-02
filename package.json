@@ -1,0 +1,30 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=26.15.1 <27"
+  },
+  "scripts": {
+    "start": "pnpm install --frozen-lockfile && pnpm build && pnpm preview",
+    "dev": "astro dev",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:static": "node --test tests/static.test.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test:static"
+  },
+  "dependencies": {
+    "astro": "7.5.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0"
+  }
+}
