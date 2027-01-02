@@ -28,6 +28,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Lint, type-check, build and verify emitted routes
         run: pnpm check
+      # Verify the built site in Chromium, including language, reflow and accessibility.
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:browser
       - name: Audit the full dependency tree
         run: pnpm audit
 
