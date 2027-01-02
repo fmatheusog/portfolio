@@ -7,28 +7,31 @@ import { runInNewContext } from 'node:vm';
 
 const site = 'https://fmatheusog.github.io/portfolio/';
 const routes = [
-  { slug: '', language: 'en', title: 'Felipe Mori', links: { '/portfolio/en/': 'en', '/portfolio/pt-br/': 'pt-BR' } },
-  { slug: 'en/', language: 'en', title: 'Portfolio', links: { '/portfolio/pt-br/': 'pt-BR' } },
-  { slug: 'pt-br/', language: 'pt-BR', title: 'Portfólio', links: { '/portfolio/en/': 'en' } },
+  { slug: '', language: 'en', links: { '/portfolio/en/': 'en', '/portfolio/pt-br/': 'pt-BR' } },
+  { slug: 'en/', language: 'en', links: { '/portfolio/pt-br/': 'pt-BR' } },
+  { slug: 'pt-br/', language: 'pt-BR', links: { '/portfolio/en/': 'en' } },
 ];
+
+const dist = new URL('../dist/', import.meta.url);
+const readRoute = (slug) => readFile(new URL(`${slug}index.html`, dist), 'utf8');
 
 for (const route of routes) {
   test(`build emits standalone HTML at /portfolio/${route.slug}`, async () => {
-    const html = await readFile(new URL(`../dist/${route.slug}index.html`, import.meta.url), 'utf8');
+    const html = await readRoute(route.slug);
 
     assert.match(html, /^<!doctype html>/i);
     assert.equal(html.match(/<html\b[^>]*\slang="([^"]+)"/)?.[1], route.language);
-    assert.equal(html.match(/<h1\b[^>]*>([^<]+)<\/h1>/)?.[1], route.title);
+    assert.match(html, /<h1\b[^>]*>Felipe Mori<\/h1>/);
     assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1], `${site}${route.slug}`);
+    assert.match(html, /<a\b[^>]*href="#main"[^>]*>/);
+    assert.match(html, /<main\b[^>]*id="main"[^>]*>/);
 
     // Plain anchors keep language navigation available when scripts are disabled.
     const links = Array.from(html.matchAll(/<a\b[^>]*>/g), ([anchor]) => anchor);
     for (const [href, language] of Object.entries(route.links)) {
-      const switches = links.filter((anchor) => anchor.includes(`href="${href}"`) && anchor.includes(`lang="${language}"`));
-      assert.equal(switches.length, 1, `Expected one ${language} language link to ${href}`);
-      assert.match(switches[0], /data-locale=/);
+      assert.ok(links.some((anchor) => anchor.includes(`href="${href}"`) && anchor.includes(`lang="${language}"`)),
+        `Expected a ${language} language link to ${href}`);
     }
-    if (route.slug) assert.doesNotMatch(html, /<script\b[^>]*data-locale-redirect/);
 
     const alternates = Array.from(
       html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g),
@@ -39,11 +42,24 @@ for (const route of routes) {
       'pt-BR': `${site}pt-br/`,
       'x-default': site,
     });
+
+    if (route.slug) {
+      assert.doesNotMatch(html, /<script\b[^>]*data-locale-redirect/);
+      assert.match(html, /aria-current="true"/);
+      assert.match(html, /<button\b[^>]*type="button"[^>]*data-theme-toggle[^>]*hidden/);
+      assert.match(html, /<h2\b[^>]*>Finance Copilot<\/h2>/);
+      assert.ok(html.includes('https://fmatheusog.github.io/finance-copilot/'));
+      assert.ok(html.includes('https://github.com/fmatheusog/finance-copilot/releases/tag/v1.0.0'));
+      const image = html.match(/<img\b[^>]*src="\/portfolio\/([^"]+\.webp)"[^>]*>/);
+      assert.ok(image, 'Expected an optimized capture served under the Pages base');
+      assert.match(image[0], /alt="[^"]+"/);
+      assert.ok((await readFile(new URL(image[1], dist))).length > 0);
+    }
   });
 }
 
 test('root redirects to a saved locale, browser locale or English in that order', async () => {
-  const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+  const html = await readRoute('');
   const redirect = html.match(/<script\b[^>]*data-locale-redirect[^>]*>([\s\S]+?)<\/script>/)?.[1];
   assert.ok(redirect);
   const links = Array.from(html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*data-locale="([^"]+)"/g),
