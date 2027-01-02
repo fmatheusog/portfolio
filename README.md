@@ -4,7 +4,7 @@
 
 Personal portfolio of [Felipe Mori](https://github.com/fmatheusog), Senior Software Engineer.
 
-The portfolio has a local static preview with English and Brazilian Portuguese routes. Start with the Finance Copilot case study or browse the project repositories below.
+Open the [public portfolio](https://fmatheusog.github.io/portfolio/) in [English](https://fmatheusog.github.io/portfolio/en/) or [Brazilian Portuguese](https://fmatheusog.github.io/portfolio/pt-br/). The Finance Copilot case study is available in [English](https://fmatheusog.github.io/portfolio/en/projects/finance-copilot/) and [Brazilian Portuguese](https://fmatheusog.github.io/portfolio/pt-br/projects/finance-copilot/).
 
 ## Projects
 
@@ -31,9 +31,9 @@ Open [the locale chooser](http://localhost:4321/portfolio/), [English](http://lo
 
 - `pnpm dev` starts the development server after installation.
 - `pnpm build` writes the static site to `dist/`. `pnpm preview` serves an existing build under `/portfolio/`.
-- `pnpm check` runs lint, Astro type checks, the build and assertions on the emitted routes. CI also runs `pnpm audit` and scans Git history for secrets.
+- `pnpm check` runs lint, Astro type checks, the build and assertions on the emitted routes. CI runs the Chromium and axe checks, audits dependencies and scans Git history for secrets. GitHub Pages publishes the verified build from `main`.
 
-The root opens the preferred language when scripts are available. Both localized homes and the [English](http://localhost:4321/portfolio/en/projects/finance-copilot/) and [Portuguese](http://localhost:4321/portfolio/pt-br/projects/finance-copilot/) case pages work without scripts. They use [versioned Finance Copilot captures](src/assets/finance/README.md). GitHub Pages publication is the next milestone.
+The root opens the preferred language when scripts are available. Both localized homes and the [English](http://localhost:4321/portfolio/en/projects/finance-copilot/) and [Portuguese](http://localhost:4321/portfolio/pt-br/projects/finance-copilot/) case pages work without scripts. They use [versioned Finance Copilot captures](src/assets/finance/README.md).
 
 ## Contact
 

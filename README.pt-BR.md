@@ -4,7 +4,7 @@
 
 Portfólio pessoal de [Felipe Mori](https://github.com/fmatheusog), Senior Software Engineer.
 
-O portfólio tem uma prévia estática local com rotas em inglês e português do Brasil. Comece pelo estudo de caso do Finance Copilot ou explore os repositórios abaixo.
+Abra o [portfólio público](https://fmatheusog.github.io/portfolio/) em [inglês](https://fmatheusog.github.io/portfolio/en/) ou [português do Brasil](https://fmatheusog.github.io/portfolio/pt-br/). O estudo de caso do Finance Copilot está em [inglês](https://fmatheusog.github.io/portfolio/en/projects/finance-copilot/) e [português do Brasil](https://fmatheusog.github.io/portfolio/pt-br/projects/finance-copilot/).
 
 ## Projetos
 
@@ -31,9 +31,9 @@ Abra [a seleção de idioma](http://localhost:4321/portfolio/), [English](http:/
 
 - `pnpm dev` inicia o servidor de desenvolvimento após a instalação.
 - `pnpm build` gera o site estático em `dist/`. `pnpm preview` serve um build existente em `/portfolio/`.
-- `pnpm check` executa o lint, a checagem de tipos do Astro, o build e a verificação das rotas geradas. O CI também executa `pnpm audit` e verifica se há segredos no histórico do Git.
+- `pnpm check` executa o lint, a checagem de tipos do Astro, o build e a verificação das rotas geradas. A CI executa os testes com Chromium e axe, audita as dependências e procura segredos no histórico do Git. O GitHub Pages publica o build verificado da `main`.
 
-A rota inicial abre o idioma de preferência quando os scripts estão disponíveis. As páginas iniciais e as páginas do caso em [inglês](http://localhost:4321/portfolio/en/projects/finance-copilot/) e [português](http://localhost:4321/portfolio/pt-br/projects/finance-copilot/) funcionam sem scripts. Elas usam [capturas versionadas do Finance Copilot](src/assets/finance/README.md). A publicação no GitHub Pages é o próximo marco.
+A rota inicial abre o idioma de preferência quando os scripts estão disponíveis. As páginas iniciais e as páginas do caso em [inglês](http://localhost:4321/portfolio/en/projects/finance-copilot/) e [português](http://localhost:4321/portfolio/pt-br/projects/finance-copilot/) funcionam sem scripts. Elas usam [capturas versionadas do Finance Copilot](src/assets/finance/README.md).
 
 ## Contato
 
