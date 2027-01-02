@@ -1,15 +1,17 @@
 ---
-// Provide the shared HTML shell and language metadata for direct locale visits.
+// Share document metadata, landmarks and preference controls across locale routes.
 import { locales, localePath, type Locale } from '../locales';
 import '../styles/site.css';
 
 interface Props {
   title: string;
   locale?: Locale;
+  description?: string;
 }
 
-const { title, locale } = Astro.props;
+const { title, locale, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const isPortuguese = locale?.slug === 'pt-br';
 ---
 
 <!doctype html>
@@ -18,13 +20,70 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
     {locales.map((alternate) => (
       <link rel="alternate" hreflang={alternate.language} href={new URL(localePath(alternate), Astro.site)} />
     ))}
     <link rel="alternate" hreflang="x-default" href={new URL(import.meta.env.BASE_URL, Astro.site)} />
+    <script is:inline data-theme-init>
+      // Apply a saved theme before paint. CSS handles system colors if storage is unavailable.
+      try {
+        const theme = localStorage.getItem('portfolio-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {
+        // A blocked preference store should never prevent rendering.
+      }
+    </script>
   </head>
   <body>
-    <main><slot /></main>
+    <a class="skip-link" href="#main">{isPortuguese ? 'Pular para o conteúdo' : 'Skip to content'}</a>
+    {locale && (
+      <header class="shell site-header">
+        <nav class="site-links" aria-label={isPortuguese ? 'Nesta página' : 'On this page'}>
+          <a href="#work">{isPortuguese ? 'Projetos' : 'Work'}</a>
+          <a href="#contact">{isPortuguese ? 'Contato' : 'Contact'}</a>
+        </nav>
+        <div class="preferences">
+          <nav class="locale-links" aria-label={isPortuguese ? 'Idioma' : 'Language'}>
+            {locales.map((option) => option.slug === locale.slug ? (
+              <span lang={option.language} aria-current="true">{option.label}</span>
+            ) : (
+              <a href={localePath(option)} lang={option.language} hreflang={option.language} data-locale={option.slug}>
+                {option.label}
+              </a>
+            ))}
+          </nav>
+          <button class="control" type="button" data-theme-toggle aria-pressed="false" hidden>
+            {isPortuguese ? 'Modo escuro' : 'Dark mode'}
+          </button>
+        </div>
+      </header>
+    )}
+    <main class="shell" id="main" tabindex="-1"><slot /></main>
+    <slot name="footer" />
+    <script>
+      import '../scripts/preferences';
+    </script>
   </body>
 </html>
+
+<style>
+  .site-header, .site-links, .preferences, .locale-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .site-header {
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-links, .preferences { gap: 0.5rem 1rem; }
+  .locale-links { gap: 0 0.75rem; }
+  .site-header a { display: inline-flex; align-items: center; min-height: 2rem; }
+  .locale-links [aria-current] { font-weight: 700; }
+</style>
