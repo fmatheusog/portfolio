@@ -34,6 +34,13 @@ jobs:
       - name: Audit the full dependency tree
         run: pnpm audit
 
+      # Retain the exact build that passed checks. Pull requests never upload a deployment artifact.
+      - name: Upload the verified site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
   secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -48,3 +55,22 @@ jobs:
           docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/repo:ro"
           zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
           git /repo --log-opts="--all" --redact --no-banner
+
+  # Publish only main after the build, browser tests, audit and secret scan all pass.
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [checks, secrets]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: portfolio-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
