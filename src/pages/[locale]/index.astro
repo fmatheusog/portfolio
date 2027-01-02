@@ -1,11 +1,12 @@
 ---
+// Introduce the portfolio and point to published case studies.
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { Image } from 'astro:assets';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { locales } from '../../locales';
-import { finance, homeCopy, profile, projects } from '../../home';
-import financeEn from '../../assets/finance/demo-answer-en.png';
-import financePt from '../../assets/finance/demo-answer-pt.png';
+import { homeCopy, profile, projects } from '../../home';
+import { casePath } from '../../cases';
+import { finance, financeCopy } from '../../finance';
 import '../../styles/home.css';
 
 export const getStaticPaths = (() => locales.map((locale) => ({
@@ -16,7 +17,7 @@ export const getStaticPaths = (() => locales.map((locale) => ({
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { locale } = Astro.props;
 const copy = homeCopy[locale.slug];
-const screenshot = locale.slug === 'en' ? financeEn : financePt;
+const capture = finance.captures[locale.slug];
 ---
 
 <SiteLayout title={`${profile.name} · ${copy.role}`} description={copy.intro} {locale}>
@@ -33,12 +34,13 @@ const screenshot = locale.slug === 'en' ? financeEn : financePt;
       <h2 id="finance-title">{finance.name}</h2>
       <p class="summary">{copy.summary}</p>
       <div class="feature-links">
-        <a class="primary" href={finance.demo}>{copy.demo}</a>
+        <a class="primary" href={casePath(locale, 'finance-copilot')}>{financeCopy[locale.slug].link}</a>
+        <a href={finance.demo}>{copy.demo}</a>
         <a href={finance.release}>{copy.release} <span class="version">{finance.version}</span></a>
       </div>
       <figure>
-        <Image src={screenshot} width={1120} format="webp" quality={88} loading="eager" alt={copy.screenshotAlt} />
-        <figcaption>{copy.caption} <a href={finance.recordings[locale.slug]}>{copy.recording}</a></figcaption>
+        <Image src={capture.image} width={1120} format="webp" quality={88} loading="eager" alt={capture.alt} />
+        <figcaption>{capture.caption} <a href={capture.url}>{copy.recording}</a></figcaption>
       </figure>
     </section>
   </div>

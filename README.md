@@ -4,7 +4,7 @@
 
 Personal portfolio of [Felipe Mori](https://github.com/fmatheusog), Senior Software Engineer.
 
-The portfolio has a local static preview with English and Brazilian Portuguese routes. Start with the Finance Copilot demo or browse the project repositories below.
+The portfolio has a local static preview with English and Brazilian Portuguese routes. Start with the Finance Copilot case study or browse the project repositories below.
 
 ## Projects
 
@@ -17,7 +17,7 @@ The portfolio has a local static preview with English and Brazilian Portuguese r
 
 ## Site plan
 
-The bilingual home introduces my professional background and features the released Finance Copilot demo. The planned case studies will cover the problems, trade-offs, measured results and what I would do differently. See the [requirements and milestones](docs/requirements.md), [architecture](docs/architecture.md) and [decision records](docs/adr/README.md).
+The bilingual home introduces my professional background and leads to the Finance Copilot case study. The case explains how answers link to SQL, what the release evaluation measured and what I would change. See the [requirements and milestones](docs/requirements.md), [architecture](docs/architecture.md) and [decision records](docs/adr/README.md).
 
 ## Run locally
 
@@ -33,7 +33,7 @@ Open [the locale chooser](http://localhost:4321/portfolio/), [English](http://lo
 - `pnpm build` writes the static site to `dist/`. `pnpm preview` serves an existing build under `/portfolio/`.
 - `pnpm check` runs lint, Astro type checks, the build and assertions on the emitted routes. CI also runs `pnpm audit` and scans Git history for secrets.
 
-The root opens the preferred language when scripts are available. Both localized homes and their language links also work without scripts. Case studies and GitHub Pages publication are upcoming milestones. The home uses [versioned Finance Copilot captures](src/assets/finance/README.md).
+The root opens the preferred language when scripts are available. Both localized homes and the [English](http://localhost:4321/portfolio/en/projects/finance-copilot/) and [Portuguese](http://localhost:4321/portfolio/pt-br/projects/finance-copilot/) case pages work without scripts. They use [versioned Finance Copilot captures](src/assets/finance/README.md). GitHub Pages publication is the next milestone.
 
 ## Contact
 

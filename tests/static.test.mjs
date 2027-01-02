@@ -51,6 +51,7 @@ for (const route of routes) {
       assert.match(html, /<h2\b[^>]*>Finance Copilot<\/h2>/);
       assert.ok(html.includes('https://fmatheusog.github.io/finance-copilot/'));
       assert.ok(html.includes('https://github.com/fmatheusog/finance-copilot/releases/tag/v1.0.0'));
+      assert.ok(html.includes(`href="/portfolio/${route.slug}projects/finance-copilot/"`));
       const recording = route.language === 'en' ? 'aurora-revenue-may' : 'aurora-best-month';
       assert.ok(html.includes(`/packages/evals/demo/answers/${recording}.json`));
       const image = html.match(/<img\b[^>]*src="\/portfolio\/([^"]+\.webp)"[^>]*>/);
@@ -58,6 +59,45 @@ for (const route of routes) {
       assert.match(image[0], /alt="[^"]+"/);
       assert.ok((await readFile(new URL(image[1], dist))).length > 0);
     }
+  });
+}
+
+// A complete case pair ships with working local routes and the same release evidence in both locales.
+for (const [slug, language, alternate, p95] of [
+  ['en', 'en', 'pt-br', '28.5'],
+  ['pt-br', 'pt-BR', 'en', '28,5'],
+]) {
+  test(`build emits the Finance case and its evidence in ${language}`, async () => {
+    const suffix = 'projects/finance-copilot/';
+    const html = await readRoute(`${slug}/${suffix}`);
+    assert.match(html, new RegExp(`<html[^>]*lang="${language}"`));
+    assert.match(html, /<h1\b[^>]*>Finance Copilot<\/h1>/);
+    assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1], `${site}${slug}/${suffix}`);
+    for (const [hreflang, locale] of [['en', 'en'], ['pt-BR', 'pt-br'], ['x-default', 'en']]) {
+      assert.ok(html.includes(`rel="alternate" hreflang="${hreflang}" href="${site}${locale}/${suffix}"`));
+    }
+    assert.ok(html.includes(`href="/portfolio/${alternate}/${suffix}"`));
+    assert.ok(html.includes(`href="/portfolio/${slug}/"`));
+    assert.doesNotMatch(html, /<script\b[^>]*data-locale-redirect/);
+
+    for (const section of ['decisions', 'results', 'next', 'sources']) {
+      assert.match(html, new RegExp(`<h2[^>]*id="${section}"[^>]*>[^<]+</h2>`));
+    }
+    for (const value of ['89/90', '30/30', `${p95} ms`]) assert.ok(html.includes(`>${value}</dd>`));
+
+    const releaseRevision = '4f2d3ac239c4517a193abfaa30a4128ef44dd8a8';
+    for (const source of [
+      'docs/adr/0004-metric-catalog.md', 'docs/adr/0010-number-references.md', 'docs/adr/0009-store-session.md',
+      'packages/metrics/src/isolation.db.test.ts', 'packages/evals/reports/cdc2020c0b6d',
+      'docs/performance.md', 'docs/evaluation.md',
+    ]) {
+      assert.ok(html.includes(`/${releaseRevision}/${source}`));
+    }
+    assert.ok(html.includes('href="https://fmatheusog.github.io/finance-copilot/"'));
+    assert.ok(html.includes('/releases/tag/v1.0.0'));
+    const image = html.match(/<img\b[^>]*src="\/portfolio\/([^"]+\.webp)"[^>]*alt="[^"]+"[^>]*>/);
+    assert.ok(image, 'Expected the case capture and alternative text');
+    assert.ok((await readFile(new URL(image[1], dist))).length > 0);
   });
 }
 

@@ -1,0 +1,53 @@
+/* Keep the narrative in reading order and align source links beside it on wide screens. */
+.case { padding-block: 1.5rem 4rem; }
+.case-back { display: inline-flex; align-items: center; min-height: 1.5rem; }
+.case-lead, .case-grid { display: grid; gap: 1.5rem; }
+.case-lead { padding-block: 1.5rem 2rem; }
+.case-problem { margin-top: 0.75rem; max-width: 50ch; font-size: 1.125rem; }
+.case-demo { color: var(--muted); max-width: 50ch; }
+.case-version { font: 0.875rem var(--mono); }
+
+.case-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-block: 1rem; }
+.case-links a { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 1.5rem; }
+.case-links .primary { min-height: 2.75rem; }
+
+.case figure {
+  align-self: start;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.case img { display: block; width: 100%; height: auto; }
+.case figcaption { padding: 0.75rem 1rem; border-top: 1px solid var(--border); color: var(--muted); }
+.case-prose { max-width: 65ch; }
+.case-prose section, .case-evidence { border-top: 1px solid var(--border); padding-block: 1.5rem; }
+.case-prose p { margin-top: 0.75rem; }
+.case-decision { margin-top: 1.25rem; }
+.case-decision h3 { margin: 0; font-size: 1.125rem; }
+.case-decision p { margin-top: 0.25rem; }
+
+.case-measures { display: grid; gap: 0.75rem; margin-block: 1.25rem; }
+.case-measures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.case-measures dt { color: var(--muted); }
+.case-measures dd {
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-evidence h2 { font-size: 2rem; }
+.case-evidence ul { display: grid; gap: 0.375rem; padding: 0; margin-top: 1rem; list-style: none; }
+.case-evidence a { display: inline-block; min-height: 1.5rem; }
+
+@media (min-width: 40rem) {
+  .case-measures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .case-lead { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); padding-block: 2rem 3rem; }
+  .case-grid { grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr); }
+  .case-lead, .case-grid { gap: clamp(2rem, 5vw, 4rem); }
+}

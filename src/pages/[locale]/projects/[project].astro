@@ -1,0 +1,89 @@
+---
+// Render every released case in each locale with the same evidence and route structure.
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { Image } from 'astro:assets';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { cases, type CaseSlug } from '../../../cases';
+import { locales, localePath } from '../../../locales';
+import { homeCopy, profile } from '../../../home';
+import '../../../styles/case.css';
+
+export const getStaticPaths = (() => (Object.keys(cases) as CaseSlug[]).flatMap((caseSlug) =>
+  locales.map((locale) => ({
+    params: { locale: locale.slug, project: caseSlug },
+    props: { locale, caseSlug },
+  })),
+)) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { locale, caseSlug } = Astro.props;
+const { project, copy: translations } = cases[caseSlug];
+const copy = translations[locale.slug];
+const home = homeCopy[locale.slug];
+const capture = project.captures[locale.slug];
+const format = new Intl.NumberFormat(locale.language);
+const measures = [
+  { label: copy.measures.answerable, value: project.measures.answerable },
+  { label: copy.measures.other, value: project.measures.other },
+  { label: copy.measures.worstP95, value: `${format.format(project.measures.worstP95)} ms` },
+];
+const evidence = Object.keys(project.evidence) as (keyof typeof project.evidence)[];
+---
+
+<SiteLayout title={`${project.name} · ${profile.name}`} description={copy.problem} {locale} {caseSlug}>
+  <article class="case">
+    <a class="case-back" href={localePath(locale)}>{copy.home}</a>
+    <header class="case-lead">
+      <div>
+        <h1>{project.name}</h1>
+        <p class="case-problem">{copy.problem}</p>
+        <div class="case-links">
+          <a class="primary" href={project.demo}>{home.demo}</a>
+          <a href={project.repository}>GitHub</a>
+          <a href={project.release}>{home.release} <span class="case-version">{project.version}</span></a>
+        </div>
+        <p class="case-demo">{copy.demoScope.replace('{recordings}', format.format(project.measures.recordings))}</p>
+      </div>
+      <figure>
+        <Image src={capture.image} width={1120} format="webp" quality={88} loading="eager" alt={capture.alt} />
+        <figcaption>{capture.caption} <a href={capture.url}>{home.recording}</a></figcaption>
+      </figure>
+    </header>
+    <div class="case-grid">
+      <div class="case-prose">
+        <section aria-labelledby="decisions">
+          <h2 id="decisions">{copy.decisionsTitle}</h2>
+          {Object.values(copy.decisions).map(({ title, explanation }) => (
+            <div class="case-decision">
+              <h3>{title}</h3>
+              <p>{explanation}</p>
+            </div>
+          ))}
+        </section>
+        <section aria-labelledby="results">
+          <h2 id="results">{copy.results}</h2>
+          <dl class="case-measures">
+            {measures.map(({ label, value }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>{copy.evaluationScope}</p>
+          <p>{copy.benchmarkScope.replace('{orders}', format.format(project.measures.orders))}</p>
+        </section>
+        <section aria-labelledby="next">
+          <h2 id="next">{copy.nextTitle}</h2>
+          <p>{copy.next}</p>
+        </section>
+      </div>
+      <aside class="case-evidence" aria-labelledby="sources">
+        <h2 id="sources">{copy.sources}</h2>
+        <ul role="list">
+          {evidence.map((key) => <li><a href={project.evidence[key]}>{copy.evidence[key]}</a></li>)}
+        </ul>
+      </aside>
+    </div>
+  </article>
+</SiteLayout>
