@@ -1,6 +1,6 @@
 # ADR 0002 · Locale routing
 
-**Status:** Proposed
+**Status:** Accepted
 
 ## Context
 

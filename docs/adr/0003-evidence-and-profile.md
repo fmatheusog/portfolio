@@ -1,6 +1,6 @@
 # ADR 0003 · Evidence and professional profile
 
-**Status:** Proposed
+**Status:** Accepted
 
 ## Context
 

@@ -13,7 +13,7 @@ Standard GitHub-hosted Linux jobs for this public repository do not consume the 
 | Plain HTML + Vite multi-page build | Use HTML entry points for the root, localized homes and cases. Vite builds those entries and handles the public base for bundled asset references. | Fewer framework conventions. Adding a case means adding the two page entries and either duplicating layout and locale metadata or introducing build-time templates and content checks. [Vite build guide](https://vite.dev/guide/build). |
 | Astro + TypeScript static build | Generate both locale routes from shared layouts, templates and a typed content registry. Deploy prerendered HTML and use the configured base when making internal URLs. | Adds Astro conventions and upgrades. Layouts and paired route generation stay shared as the case count grows. [Astro routing](https://docs.astro.build/en/guides/routing/), [Astro on GitHub Pages](https://docs.astro.build/en/guides/deploy/github/). |
 
-The first release needs two localized homes and eight localized case pages. Astro is the proposal because those pages can share navigation, route generation and case structure without maintaining a separate templating pipeline. [ADR 0001](adr/0001-static-build.md).
+The first release needs two localized homes and eight localized case pages. Astro lets those pages share navigation, route generation and case structure without a separate templating pipeline. [ADR 0001](adr/0001-static-build.md)
 
 ## Finance Copilot evidence
 

@@ -1,6 +1,6 @@
 # ADR 0001 · Static build and hosting
 
-**Status:** Proposed
+**Status:** Accepted
 
 ## Context
 
