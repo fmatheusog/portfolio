@@ -1,17 +1,23 @@
 ---
 // Share document metadata, landmarks and preference controls across locale routes.
 import { locales, localePath, type Locale } from '../locales';
+import { casePath, type CaseSlug } from '../cases';
 import '../styles/site.css';
 
 interface Props {
   title: string;
   locale?: Locale;
   description?: string;
+  caseSlug?: CaseSlug;
 }
 
-const { title, locale, description } = Astro.props;
+const { title, locale, description, caseSlug } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const isPortuguese = locale?.slug === 'pt-br';
+
+// The language switch and search metadata always point to the same page in each locale.
+const alternatePath = (target: Locale) => caseSlug ? casePath(target, caseSlug) : localePath(target);
+const defaultPath = caseSlug ? casePath(locales[0], caseSlug) : import.meta.env.BASE_URL;
 ---
 
 <!doctype html>
@@ -23,9 +29,9 @@ const isPortuguese = locale?.slug === 'pt-br';
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
     {locales.map((alternate) => (
-      <link rel="alternate" hreflang={alternate.language} href={new URL(localePath(alternate), Astro.site)} />
+      <link rel="alternate" hreflang={alternate.language} href={new URL(alternatePath(alternate), Astro.site)} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={new URL(import.meta.env.BASE_URL, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(defaultPath, Astro.site)} />
     <script is:inline data-theme-init>
       // Apply a saved theme before paint. CSS handles system colors if storage is unavailable.
       try {
@@ -45,7 +51,7 @@ const isPortuguese = locale?.slug === 'pt-br';
             {locales.map((option) => option.slug === locale.slug ? (
               <span lang={option.language} aria-current="true">{option.label}</span>
             ) : (
-              <a href={localePath(option)} lang={option.language} hreflang={option.language} data-locale={option.slug}>
+              <a href={alternatePath(option)} lang={option.language} hreflang={option.language} data-locale={option.slug}>
                 {option.label}
               </a>
             ))}

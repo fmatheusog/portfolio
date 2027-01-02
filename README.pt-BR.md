@@ -4,7 +4,7 @@
 
 Portfólio pessoal de [Felipe Mori](https://github.com/fmatheusog), Senior Software Engineer.
 
-O portfólio tem uma prévia estática local com rotas em inglês e português do Brasil. Comece pela demo do Finance Copilot ou explore os repositórios abaixo.
+O portfólio tem uma prévia estática local com rotas em inglês e português do Brasil. Comece pelo estudo de caso do Finance Copilot ou explore os repositórios abaixo.
 
 ## Projetos
 
@@ -17,7 +17,7 @@ O portfólio tem uma prévia estática local com rotas em inglês e português d
 
 ## Plano do site
 
-A página inicial bilíngue apresenta minha experiência profissional e destaca a demo publicada do Finance Copilot. Os estudos de caso previstos abordarão o problema de cada projeto, as decisões e seus custos, os resultados medidos e o que eu faria diferente. Consulte os [requisitos e marcos](docs/requirements.md), a [arquitetura](docs/architecture.md) e os [registros de decisões](docs/adr/README.md).
+A página inicial bilíngue apresenta minha experiência profissional e leva ao estudo de caso do Finance Copilot. O caso explica como as respostas se ligam ao SQL, o que a avaliação de lançamento mediu e o que eu mudaria. Consulte os [requisitos e marcos](docs/requirements.md), a [arquitetura](docs/architecture.md) e os [registros de decisões](docs/adr/README.md).
 
 ## Execução local
 
@@ -33,7 +33,7 @@ Abra [a seleção de idioma](http://localhost:4321/portfolio/), [English](http:/
 - `pnpm build` gera o site estático em `dist/`. `pnpm preview` serve um build existente em `/portfolio/`.
 - `pnpm check` executa o lint, a checagem de tipos do Astro, o build e a verificação das rotas geradas. O CI também executa `pnpm audit` e verifica se há segredos no histórico do Git.
 
-A rota inicial abre o idioma de preferência quando os scripts estão disponíveis. As páginas iniciais e os links de idioma também funcionam sem scripts. Os estudos de caso e a publicação no GitHub Pages fazem parte dos próximos marcos. A página inicial usa [capturas versionadas do Finance Copilot](src/assets/finance/README.md).
+A rota inicial abre o idioma de preferência quando os scripts estão disponíveis. As páginas iniciais e as páginas do caso em [inglês](http://localhost:4321/portfolio/en/projects/finance-copilot/) e [português](http://localhost:4321/portfolio/pt-br/projects/finance-copilot/) funcionam sem scripts. Elas usam [capturas versionadas do Finance Copilot](src/assets/finance/README.md). A publicação no GitHub Pages é o próximo marco.
 
 ## Contato
 
