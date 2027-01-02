@@ -2,7 +2,7 @@
 // Prerender a minimal entry for each locale from the shared registry.
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { locales, localePath } from '../../locales';
+import { locales } from '../../locales';
 
 export const getStaticPaths = (() => locales.map((locale) => ({
   params: { locale: locale.slug },
@@ -11,10 +11,8 @@ export const getStaticPaths = (() => locales.map((locale) => ({
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { locale } = Astro.props;
-const alternate = locales.find((candidate) => candidate.slug !== locale.slug);
 ---
 
 <SiteLayout title={locale.title} {locale}>
   <h1>{locale.title}</h1>
-  {alternate && <a href={localePath(alternate)} lang={alternate.language}>{alternate.label}</a>}
 </SiteLayout>
