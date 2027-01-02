@@ -22,6 +22,8 @@ Use typed site copy and a case registry keyed by project slug. Shared project da
 
 A shared layout owns navigation, metadata and common page landmarks. Use CSS tokens for shared typography, spacing, colors and both themes. Semantic HTML drives reading and navigation, including the locale switch. Optional client code handles root locale detection, saving an explicit language choice and theme preference. The HTML must remain readable with scripts blocked or browser storage unavailable.
 
+The [visual direction](design.md) defines the palette, typography, responsive layout and capture criteria.
+
 ## Verification
 
 - Check the generated route pairs, document languages, alternate links and assets under the deployment base.
