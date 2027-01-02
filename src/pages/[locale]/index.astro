@@ -38,7 +38,7 @@ const screenshot = locale.slug === 'en' ? financeEn : financePt;
       </div>
       <figure>
         <Image src={screenshot} width={1120} format="webp" quality={88} loading="eager" alt={copy.screenshotAlt} />
-        <figcaption>{copy.caption} <span class="version">· {finance.version}</span></figcaption>
+        <figcaption>{copy.caption} <a href={finance.recordings[locale.slug]}>{copy.recording}</a></figcaption>
       </figure>
     </section>
   </div>

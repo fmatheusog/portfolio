@@ -13,6 +13,10 @@ export const finance = {
   version: 'v1.0.0',
   demo: 'https://fmatheusog.github.io/finance-copilot/',
   release: 'https://github.com/fmatheusog/finance-copilot/releases/tag/v1.0.0',
+  recordings: {
+    en: 'https://github.com/fmatheusog/finance-copilot/blob/1ac716af86d7c83e85cbee942421017bbf2dddc8/packages/evals/demo/answers/aurora-revenue-may.json',
+    'pt-br': 'https://github.com/fmatheusog/finance-copilot/blob/1ac716af86d7c83e85cbee942421017bbf2dddc8/packages/evals/demo/answers/aurora-best-month.json',
+  },
 };
 
 export const projects = [
@@ -31,6 +35,7 @@ type HomeCopy = {
   release: string;
   screenshotAlt: string;
   caption: string;
+  recording: string;
   projects: string;
   progress: string;
   contact: string;
@@ -46,7 +51,8 @@ export const homeCopy = {
     demo: 'Open the Finance Copilot demo',
     release: 'View release',
     screenshotAlt: 'The Finance Copilot demo shows the May 2026 gross revenue answer next to the SQL query behind the highlighted total.',
-    caption: 'May 2026 gross revenue for Aurora Livros, a fictional bookstore.',
+    caption: 'May 2026 gross revenue was R$ 168,486.58 for Aurora Livros, a fictional bookstore.',
+    recording: 'Source recording',
     projects: 'More personal projects',
     progress: 'In progress',
     contact: 'Contact',
@@ -60,7 +66,8 @@ export const homeCopy = {
     demo: 'Abrir a demo do Finance Copilot',
     release: 'Ver versão',
     screenshotAlt: 'A demo do Finance Copilot mostra a resposta sobre o mês de maior receita bruta e um gráfico com os valores do segundo semestre de 2026.',
-    caption: 'Receita bruta por mês da Aurora Livros, livraria fictícia, no segundo semestre de 2026.',
+    caption: 'Novembro liderou a receita bruta da livraria fictícia Aurora Livros no segundo semestre de 2026, com R$ 228.620,27.',
+    recording: 'Gravação original',
     projects: 'Outros projetos pessoais',
     progress: 'Em andamento',
     contact: 'Contato',
