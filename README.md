@@ -2,26 +2,22 @@
 
 **English** | [Português](README.pt-BR.md)
 
-The personal website of Felipe Mori, Senior Software Engineer working with React, TypeScript and C#/.NET.
+Personal portfolio of [Felipe Mori](https://github.com/fmatheusog), Senior Software Engineer.
 
-> **Status:** planning. The website is not built yet; for now, this page is the index of my projects.
+The portfolio site is in planning. Start with the Finance Copilot demo or browse the project repositories below.
 
 ## Projects
 
-Each project covers front end, back end and infrastructure, and focuses on a different engineering challenge. All of them are in the planning stage.
+| Project | Engineering challenge |
+|---|---|
+| **Finance Copilot** · [Repository](https://github.com/fmatheusog/finance-copilot) · [Demo](https://fmatheusog.github.io/finance-copilot/) · [v1.0.0](https://github.com/fmatheusog/finance-copilot/releases/tag/v1.0.0) | Verifiable financial answers, store isolation and measured answer quality. The public demo replays 39 recorded answers across three fictional stores. |
+| [Payments Ledger](https://github.com/fmatheusog/payments-ledger) · In progress | Consistency, concurrency and idempotency in a double-entry ledger. |
+| [Feature Flags Platform](https://github.com/fmatheusog/feature-flags-platform) · In progress | Consistent rollouts and offline flag evaluation in a TypeScript SDK. |
+| [Fleet Tracking](https://github.com/fmatheusog/fleet-tracking) · In progress | Real-time vehicle tracking under load, including duplicate and out-of-order events. |
 
-| Project | What it is | Main challenge |
-|---|---|---|
-| [Finance Copilot](https://github.com/fmatheusog/finance-copilot) | AI assistant for financial data | Verifiable answers, security and measured quality |
-| [Payments Ledger](https://github.com/fmatheusog/payments-ledger) | Digital wallet on a double-entry ledger | Consistency and concurrency |
-| [Fleet Tracking](https://github.com/fmatheusog/fleet-tracking) | Real-time vehicle tracking | Data volume and observability |
-| [Feature Flags Platform](https://github.com/fmatheusog/feature-flags-platform) | Multi-tenant platform for gradual releases | Resilience and continuous delivery |
+## Site plan
 
-## Planned content
-
-- About me and professional experience
-- A case study per project: the problem, the decisions and what I would do differently
-- Contact
+A bilingual site will cover my professional background and one case study per project, with the problem, trade-offs, measured results and what I would do differently. See the [requirements and milestones](docs/requirements.md), [architecture](docs/architecture.md) and [decision records](docs/adr/README.md).
 
 ## Contact
 

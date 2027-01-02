@@ -1,0 +1,22 @@
+# Checks the proposed documentation before the site toolchain is in place.
+name: Documentation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      # A PR checkout is a trial merge. Its first parent is the target branch.
+      - run: git diff --check HEAD^ HEAD
