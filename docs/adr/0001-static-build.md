@@ -8,7 +8,7 @@ The site needs localized homes and four project case studies with shared layouts
 
 ## Decision
 
-Use Astro with TypeScript to prerender HTML at build time. Set the production site to `https://fmatheusog.github.io` and the base to `/portfolio/`. Deploy the checked static artifact through GitHub Actions. Keep content, navigation and case evidence in the artifact and use browser code only for progressive enhancements. [Build options and hosting research](../research.md).
+Use Astro with TypeScript to prerender HTML at build time. Set the production site to `https://fmatheusog.github.io` and the base to `/portfolio/`. Use standard GitHub-hosted Linux runners in the public repository for checks and deployment of the static Pages artifact. Keep content, navigation and case evidence in the artifact and use browser code only for progressive enhancements. [Build options and hosting research](../research.md)
 
 ## Consequences
 

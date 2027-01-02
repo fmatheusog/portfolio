@@ -8,7 +8,7 @@ A recruiter needs a credible account of the author's experience and an engineer 
 
 ## Decision
 
-Use the [GitHub profile](https://github.com/fmatheusog) as the only source for professional experience. Keep personal-project work separate from professional roles. Confirm project publication from its release and live demo. For each reported result, link to the project's versioned README, committed report or reproducible run. Give the measured scope and relevant limitations in both languages. Use real captures with fictional data. [Finance Copilot evidence](../research.md#finance-copilot-evidence).
+Use the GitHub profile as the sole source for professional experience. Record the revision used and reconfirm any time-sensitive claims before publication. Present Node.js and PostgreSQL in the context of personal projects. Confirm project publication from its release and live demo. For each reported result, link to the project's versioned README, committed report or reproducible run. Give the measured scope and relevant limitations in both languages. Use real captures with fictional data. [Profile revision](https://github.com/fmatheusog/fmatheusog/blob/a6c716dfedf2b8f6c153a2cad6b1342e061886b7/README.md) · [Finance Copilot evidence](../research.md#finance-copilot-evidence)
 
 ## Consequences
 

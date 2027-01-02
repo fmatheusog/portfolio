@@ -11,9 +11,9 @@ The portfolio site is in planning. Start with the Finance Copilot demo or browse
 | Project | Engineering challenge |
 |---|---|
 | **Finance Copilot** · [Repository](https://github.com/fmatheusog/finance-copilot) · [Demo](https://fmatheusog.github.io/finance-copilot/) · [v1.0.0](https://github.com/fmatheusog/finance-copilot/releases/tag/v1.0.0) | Verifiable financial answers, store isolation and measured answer quality. The public demo replays 39 recorded answers across three fictional stores. |
-| [Payments Ledger](https://github.com/fmatheusog/payments-ledger) | Consistency, concurrency and idempotency in a double-entry ledger. |
-| [Feature Flags Platform](https://github.com/fmatheusog/feature-flags-platform) | Consistent rollouts and a TypeScript SDK that keeps evaluating flags when the platform is unavailable. |
-| [Fleet Tracking](https://github.com/fmatheusog/fleet-tracking) | Real-time vehicle tracking under load, including duplicate and out-of-order events. |
+| [Payments Ledger](https://github.com/fmatheusog/payments-ledger) · In progress | Consistency, concurrency and idempotency in a double-entry ledger. |
+| [Feature Flags Platform](https://github.com/fmatheusog/feature-flags-platform) · In progress | Consistent rollouts and offline flag evaluation in a TypeScript SDK. |
+| [Fleet Tracking](https://github.com/fmatheusog/fleet-tracking) · In progress | Real-time vehicle tracking under load, including duplicate and out-of-order events. |
 
 ## Site plan
 

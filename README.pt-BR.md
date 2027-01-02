@@ -11,9 +11,9 @@ O site do portfólio está em planejamento. Comece pela demo do Finance Copilot 
 | Projeto | Desafio de engenharia |
 |---|---|
 | **Finance Copilot** · [Repositório](https://github.com/fmatheusog/finance-copilot/blob/main/README.pt-BR.md) · [Demo](https://fmatheusog.github.io/finance-copilot/) · [v1.0.0](https://github.com/fmatheusog/finance-copilot/releases/tag/v1.0.0) | Respostas financeiras verificáveis, isolamento entre lojas e qualidade medida. A demo pública reproduz 39 respostas gravadas em três lojas fictícias. |
-| [Payments Ledger](https://github.com/fmatheusog/payments-ledger/blob/main/README.pt-BR.md) | Consistência, concorrência e idempotência em um ledger de partidas dobradas. |
-| [Feature Flags Platform](https://github.com/fmatheusog/feature-flags-platform/blob/main/README.pt-BR.md) | Rollouts consistentes e um SDK TypeScript que continua avaliando flags quando a plataforma está indisponível. |
-| [Fleet Tracking](https://github.com/fmatheusog/fleet-tracking/blob/main/README.pt-BR.md) | Rastreamento de veículos em tempo real sob carga, incluindo eventos duplicados e fora de ordem. |
+| [Payments Ledger](https://github.com/fmatheusog/payments-ledger/blob/main/README.pt-BR.md) · Em andamento | Consistência, concorrência e idempotência em um ledger de partidas dobradas. |
+| [Feature Flags Platform](https://github.com/fmatheusog/feature-flags-platform/blob/main/README.pt-BR.md) · Em andamento | Rollouts consistentes e avaliação de flags offline em um SDK TypeScript. |
+| [Fleet Tracking](https://github.com/fmatheusog/fleet-tracking/blob/main/README.pt-BR.md) · Em andamento | Rastreamento de veículos em tempo real sob carga, incluindo eventos duplicados e fora de ordem. |
 
 ## Plano do site
 

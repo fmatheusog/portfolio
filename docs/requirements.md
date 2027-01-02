@@ -15,6 +15,8 @@ Recruiters need to identify Felipe Mori, the work he does and a project worth op
 
 ## Milestones and proposed issues
 
+Publication of each case requires a verified project release, a live demo and versioned evidence supporting the claims in both languages.
+
 | Milestone | Issue | Acceptance |
 |---|---|---|
 | Foundation and Finance | Define visual direction and tokens | Review typography, colors in both themes, spacing, layout, focus and responsive behavior before the first screen. |
