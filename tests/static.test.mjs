@@ -29,8 +29,9 @@ for (const route of routes) {
     // Plain anchors keep language navigation available when scripts are disabled.
     const links = Array.from(html.matchAll(/<a\b[^>]*>/g), ([anchor]) => anchor);
     for (const [href, language] of Object.entries(route.links)) {
-      assert.ok(links.some((anchor) => anchor.includes(`href="${href}"`) && anchor.includes(`lang="${language}"`)),
-        `Expected a ${language} language link to ${href}`);
+      const switches = links.filter((anchor) => anchor.includes(`href="${href}"`) && anchor.includes(`lang="${language}"`));
+      assert.equal(switches.length, 1, `Expected one ${language} language link to ${href}`);
+      assert.match(switches[0], /data-locale=/);
     }
 
     const alternates = Array.from(
@@ -50,6 +51,8 @@ for (const route of routes) {
       assert.match(html, /<h2\b[^>]*>Finance Copilot<\/h2>/);
       assert.ok(html.includes('https://fmatheusog.github.io/finance-copilot/'));
       assert.ok(html.includes('https://github.com/fmatheusog/finance-copilot/releases/tag/v1.0.0'));
+      const recording = route.language === 'en' ? 'aurora-revenue-may' : 'aurora-best-month';
+      assert.ok(html.includes(`/packages/evals/demo/answers/${recording}.json`));
       const image = html.match(/<img\b[^>]*src="\/portfolio\/([^"]+\.webp)"[^>]*>/);
       assert.ok(image, 'Expected an optimized capture served under the Pages base');
       assert.match(image[0], /alt="[^"]+"/);
