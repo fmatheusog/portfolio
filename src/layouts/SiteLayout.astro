@@ -40,10 +40,6 @@ const isPortuguese = locale?.slug === 'pt-br';
     <a class="skip-link" href="#main">{isPortuguese ? 'Pular para o conteúdo' : 'Skip to content'}</a>
     {locale && (
       <header class="shell site-header">
-        <nav class="site-links" aria-label={isPortuguese ? 'Nesta página' : 'On this page'}>
-          <a href="#work">{isPortuguese ? 'Projetos' : 'Work'}</a>
-          <a href="#contact">{isPortuguese ? 'Contato' : 'Contact'}</a>
-        </nav>
         <div class="preferences">
           <nav class="locale-links" aria-label={isPortuguese ? 'Idioma' : 'Language'}>
             {locales.map((option) => option.slug === locale.slug ? (
@@ -69,20 +65,20 @@ const isPortuguese = locale?.slug === 'pt-br';
 </html>
 
 <style>
-  .site-header, .site-links, .preferences, .locale-links {
+  .site-header, .preferences, .locale-links {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
   }
 
   .site-header {
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 0.5rem 1rem;
     padding-block: 1rem;
     border-bottom: 1px solid var(--border);
   }
 
-  .site-links, .preferences { gap: 0.5rem 1rem; }
+  .preferences { gap: 0.5rem 1rem; }
   .locale-links { gap: 0 0.75rem; }
   .site-header a { display: inline-flex; align-items: center; min-height: 2rem; }
   .locale-links [aria-current] { font-weight: 700; }
