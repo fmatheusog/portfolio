@@ -6,9 +6,9 @@ import { URL } from 'node:url';
 
 const site = 'https://fmatheusog.github.io/portfolio/';
 const routes = [
-  { slug: '', language: 'en', links: ['/portfolio/en/', '/portfolio/pt-br/'] },
-  { slug: 'en/', language: 'en', links: ['/portfolio/pt-br/'] },
-  { slug: 'pt-br/', language: 'pt-BR', links: ['/portfolio/en/'] },
+  { slug: '', language: 'en', title: 'Portfolio', links: { '/portfolio/en/': 'en', '/portfolio/pt-br/': 'pt-BR' } },
+  { slug: 'en/', language: 'en', title: 'Portfolio', links: { '/portfolio/pt-br/': 'pt-BR' } },
+  { slug: 'pt-br/', language: 'pt-BR', title: 'Portfólio', links: { '/portfolio/en/': 'en' } },
 ];
 
 for (const route of routes) {
@@ -17,12 +17,14 @@ for (const route of routes) {
 
     assert.match(html, /^<!doctype html>/i);
     assert.equal(html.match(/<html\b[^>]*\slang="([^"]+)"/)?.[1], route.language);
+    assert.equal(html.match(/<h1>([^<]+)<\/h1>/)?.[1], route.title);
     assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1], `${site}${route.slug}`);
 
     // Plain anchors keep language navigation available when scripts are disabled.
-    const links = Array.from(html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g), ([, href]) => href);
-    for (const href of route.links) {
-      assert.ok(links.includes(href), `Expected a language link to ${href}`);
+    const links = Array.from(html.matchAll(/<a\b[^>]*>/g), ([anchor]) => anchor);
+    for (const [href, language] of Object.entries(route.links)) {
+      assert.ok(links.some((anchor) => anchor.includes(`href="${href}"`) && anchor.includes(`lang="${language}"`)),
+        `Expected a ${language} language link to ${href}`);
     }
 
     const alternates = Array.from(
