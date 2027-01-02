@@ -17,7 +17,7 @@ The portfolio has a local static preview with English and Brazilian Portuguese r
 
 ## Site plan
 
-A bilingual site will cover my professional background and one case study per project, with the problem, trade-offs, measured results and what I would do differently. See the [requirements and milestones](docs/requirements.md), [architecture](docs/architecture.md) and [decision records](docs/adr/README.md).
+The bilingual home introduces my professional background and features the released Finance Copilot demo. The planned case studies will cover the problems, trade-offs, measured results and what I would do differently. See the [requirements and milestones](docs/requirements.md), [architecture](docs/architecture.md) and [decision records](docs/adr/README.md).
 
 ## Run locally
 
@@ -33,7 +33,7 @@ Open [the locale chooser](http://localhost:4321/portfolio/), [English](http://lo
 - `pnpm build` writes the static site to `dist/`. `pnpm preview` serves an existing build under `/portfolio/`.
 - `pnpm check` runs lint, Astro type checks, the build and assertions on the emitted routes. CI also runs `pnpm audit` and scans Git history for secrets.
 
-The preview currently contains the locale chooser and minimal localized pages. The full home pages, case studies and GitHub Pages publication are upcoming milestones.
+The root opens the preferred language when scripts are available. Both localized homes and their language links also work without scripts. Case studies and GitHub Pages publication are upcoming milestones. The home uses [versioned Finance Copilot captures](src/assets/finance/README.md).
 
 ## Contact
 

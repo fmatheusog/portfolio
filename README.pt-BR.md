@@ -17,7 +17,7 @@ O portfólio tem uma prévia estática local com rotas em inglês e português d
 
 ## Plano do site
 
-O site bilíngue apresentará minha experiência profissional e um estudo de caso por projeto, com o problema, as decisões e seus custos, os resultados medidos e o que eu faria diferente. Consulte os [requisitos e marcos](docs/requirements.md), a [arquitetura](docs/architecture.md) e os [registros de decisões](docs/adr/README.md).
+A página inicial bilíngue apresenta minha experiência profissional e destaca a demo publicada do Finance Copilot. Os estudos de caso previstos abordarão o problema de cada projeto, as decisões e seus custos, os resultados medidos e o que eu faria diferente. Consulte os [requisitos e marcos](docs/requirements.md), a [arquitetura](docs/architecture.md) e os [registros de decisões](docs/adr/README.md).
 
 ## Execução local
 
@@ -33,7 +33,7 @@ Abra [a seleção de idioma](http://localhost:4321/portfolio/), [English](http:/
 - `pnpm build` gera o site estático em `dist/`. `pnpm preview` serve um build existente em `/portfolio/`.
 - `pnpm check` executa o lint, a checagem de tipos do Astro, o build e a verificação das rotas geradas. O CI também executa `pnpm audit` e verifica se há segredos no histórico do Git.
 
-A prévia atual contém a seleção de idioma e páginas mínimas nos dois idiomas. As páginas iniciais completas, os estudos de caso e a publicação no GitHub Pages fazem parte dos próximos marcos.
+A rota inicial abre o idioma de preferência quando os scripts estão disponíveis. As páginas iniciais e os links de idioma também funcionam sem scripts. Os estudos de caso e a publicação no GitHub Pages fazem parte dos próximos marcos. A página inicial usa [capturas versionadas do Finance Copilot](src/assets/finance/README.md).
 
 ## Contato
 
