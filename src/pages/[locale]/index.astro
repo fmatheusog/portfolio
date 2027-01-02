@@ -1,8 +1,12 @@
 ---
-// Prerender a minimal entry for each locale from the shared registry.
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { Image } from 'astro:assets';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { locales } from '../../locales';
+import { finance, homeCopy, profile, projects } from '../../home';
+import financeEn from '../../assets/finance/demo-answer-en.png';
+import financePt from '../../assets/finance/demo-answer-pt.png';
+import '../../styles/home.css';
 
 export const getStaticPaths = (() => locales.map((locale) => ({
   params: { locale: locale.slug },
@@ -11,8 +15,52 @@ export const getStaticPaths = (() => locales.map((locale) => ({
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { locale } = Astro.props;
+const copy = homeCopy[locale.slug];
+const screenshot = locale.slug === 'en' ? financeEn : financePt;
 ---
 
-<SiteLayout title={locale.title} {locale}>
-  <h1>{locale.title}</h1>
+<SiteLayout title={`${profile.name} · ${copy.role}`} description={copy.intro} {locale}>
+  <div class="home-lead">
+    <section class="intro" aria-labelledby="home-title">
+      <h1 id="home-title">{profile.name}</h1>
+      <p class="role">{copy.role}</p>
+      <p class="location">{copy.location}</p>
+      <p class="intro-copy">{copy.intro}</p>
+    </section>
+
+    <section class="feature" id="work" aria-labelledby="finance-title">
+      <p class="feature-label">{copy.featured}</p>
+      <h2 id="finance-title">{finance.name}</h2>
+      <p class="summary">{copy.summary}</p>
+      <div class="feature-links">
+        <a class="primary" href={finance.demo}>{copy.demo}</a>
+        <a href={finance.release}>{copy.release} <span class="version">{finance.version}</span></a>
+      </div>
+      <figure>
+        <Image src={screenshot} width={1120} format="webp" quality={88} loading="eager" alt={copy.screenshotAlt} />
+        <figcaption>{copy.caption} <span class="version">· {finance.version}</span></figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="home-section" aria-labelledby="projects-title">
+    <h2 id="projects-title">{copy.projects}</h2>
+    <ul class="project-list" role="list">
+      {projects.map(({ name, slug }) => (
+        <li>
+          <a href={`${profile.github}/${slug}`}>{name}</a>
+          <span>{copy.progress}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <footer class="shell home-section contact" id="contact" slot="footer" aria-labelledby="contact-title">
+    <h2 id="contact-title">{copy.contact}</h2>
+    <div class="contact-links">
+      <a href={profile.linkedin}>LinkedIn</a>
+      <a href={profile.github}>GitHub</a>
+      <a href={profile.email}>{profile.email.slice('mailto:'.length)}</a>
+    </div>
+  </footer>
 </SiteLayout>
